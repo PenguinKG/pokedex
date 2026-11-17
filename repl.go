@@ -7,42 +7,32 @@ import (
 	"strings"
 )
 
+type config struct {
+	registry map[string]cliCommand
+}
+
 type cliCommand struct {
 	name        string
 	description string
-	callback    func() error
+	callback    func(*config) error
 }
-
-var suppCommands map[string]cliCommand
-
 func cleanInput(text string) []string {
 	stripped := strings.TrimSpace(text)
 	lowercased := strings.ToLower(stripped)
 	return strings.Split(lowercased, " ")
 }
 
-func startRepl() {
+func startRepl(cfg *config) {
 	scanner := bufio.NewScanner(os.Stdin)
-	suppCommands = map[string]cliCommand{
-		"exit": {
-			name:        "exit",
-			description: "Exit the pokedex",
-			callback:    commandExit,
-		},
-		"help": {
-			name:        "help",
-			description: "Displays a help message",
-			callback:    commandHelp,
-		},
-	}
+	registry := cfg.registry
 	for {
 		fmt.Print("Pokedex > ")
 		scanner.Scan()
 		input := scanner.Text()
 		clean := cleanInput(input)
-		command, ok := suppCommands[clean[0]]
+		command, ok := registry[clean[0]]
 		if ok {
-			err := command.callback()
+			err := command.callback(cfg)
 			if err != nil {
 				fmt.Println(err)
 			}
