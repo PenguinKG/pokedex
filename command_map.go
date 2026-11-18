@@ -1,0 +1,42 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
+)
+
+func commandMap(cfg *config) error {
+	next := cfg.next
+
+	for i := 1; i <= 20; next++ {
+		fullURL := fmt.Sprintf("https://pokeapi.co/api/v2/location-area/%v/", next)
+		res, err := http.Get(fullURL)
+		if err != nil {
+			return err
+		}
+		defer res.Body.Close()
+
+		dat, err := io.ReadAll(res.Body)
+		if err != nil {
+			return err
+		}
+
+		var areas = map[string]any{}
+		err = json.Unmarshal(dat, &areas)
+		if err != nil {
+			return err
+		}
+		name, ok := areas["name"]
+		if ok {
+			fmt.Printf("%s\n", name)
+			i++
+		}
+	}
+
+	cfg.previous = append(cfg.previous, cfg.next)
+	cfg.next = next + 1
+
+	return nil
+}

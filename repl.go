@@ -9,6 +9,8 @@ import (
 
 type config struct {
 	registry map[string]cliCommand
+	next     int
+	previous []int
 }
 
 type cliCommand struct {
@@ -16,6 +18,7 @@ type cliCommand struct {
 	description string
 	callback    func(*config) error
 }
+
 func cleanInput(text string) []string {
 	stripped := strings.TrimSpace(text)
 	lowercased := strings.ToLower(stripped)
