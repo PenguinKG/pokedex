@@ -7,7 +7,7 @@ import (
 	"net/http"
 )
 
-func commandMap(cfg *config) error {
+func commandMap(cfg *config, _ string) error {
 	next := cfg.next
 	cache := &cfg.cache
 
@@ -27,13 +27,13 @@ func commandMap(cfg *config) error {
 			}
 		}
 
-		var areas = map[string]any{}
+		var areas = Response{}
 		err := json.Unmarshal(dat, &areas)
 		if err != nil {
 			return err
 		}
-		name, ok := areas["name"]
-		if ok {
+		name := areas.Name
+		if name != "" {
 			fmt.Printf("%s\n", name)
 			i++
 			if !ok1 {

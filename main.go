@@ -14,6 +14,11 @@ func main() {
 				description: "Exit the pokedex",
 				callback:    commandExit,
 			},
+			"explore": {
+				name:        "explore",
+				description: "Explore a given location",
+				callback:    commandExplore,
+			},
 			"help": {
 				name:        "help",
 				description: "Displays a help message",

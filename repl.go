@@ -19,7 +19,12 @@ type config struct {
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(*config) error
+	callback    func(*config, string) error
+}
+
+type Response struct {
+	Name       string           `json:"name"`
+	Encounters []map[string]any `json:"pokemon_encounters"`
 }
 
 func cleanInput(text string) []string {
@@ -42,9 +47,13 @@ func startRepl(cfg *config) error {
 
 		input := scanner.Text()
 		clean := cleanInput(input)
+		arg := ""
+		if len(clean) >= 2 {
+			arg = clean[1]
+		}
 		command, ok := registry[clean[0]]
 		if ok {
-			err := command.callback(cfg)
+			err := command.callback(cfg, arg)
 			if err != nil {
 				fmt.Println(err)
 			}
