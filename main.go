@@ -1,5 +1,11 @@
 package main
 
+import (
+	"time"
+
+	"github.com/PenguinKG/pokedex/pokecache"
+)
+
 func main() {
 	cfg := config{
 		registry: map[string]cliCommand{
@@ -26,6 +32,7 @@ func main() {
 		},
 		next:     1,
 		previous: []int{},
+		cache:    pokecache.NewCache(5 * time.Minute),
 	}
 	startRepl(&cfg)
 }

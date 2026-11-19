@@ -5,12 +5,15 @@ import (
 	"fmt"
 	"os"
 	"strings"
+
+	"github.com/PenguinKG/pokedex/pokecache"
 )
 
 type config struct {
 	registry map[string]cliCommand
 	next     int
 	previous []int
+	cache    pokecache.Cache
 }
 
 type cliCommand struct {
@@ -45,6 +48,7 @@ func startRepl(cfg *config) error {
 			if err != nil {
 				fmt.Println(err)
 			}
+
 		} else {
 			fmt.Println("Unknown command")
 		}

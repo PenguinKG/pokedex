@@ -9,22 +9,26 @@ import (
 
 func commandMap(cfg *config) error {
 	next := cfg.next
+	cache := &cfg.cache
 
 	for i := 1; i <= 20; next++ {
 		fullURL := fmt.Sprintf("https://pokeapi.co/api/v2/location-area/%v/", next)
-		res, err := http.Get(fullURL)
-		if err != nil {
-			return err
-		}
-		defer res.Body.Close()
+		dat, ok1 := cache.Get(fullURL)
+		if !ok1 {
+			res, err := http.Get(fullURL)
+			if err != nil {
+				return err
+			}
+			defer res.Body.Close()
 
-		dat, err := io.ReadAll(res.Body)
-		if err != nil {
-			return err
+			dat, err = io.ReadAll(res.Body)
+			if err != nil {
+				return err
+			}
 		}
 
 		var areas = map[string]any{}
-		err = json.Unmarshal(dat, &areas)
+		err := json.Unmarshal(dat, &areas)
 		if err != nil {
 			return err
 		}
@@ -32,6 +36,9 @@ func commandMap(cfg *config) error {
 		if ok {
 			fmt.Printf("%s\n", name)
 			i++
+			if !ok1 {
+				cache.Add(fullURL, dat)
+			}
 		}
 	}
 
