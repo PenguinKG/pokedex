@@ -2,7 +2,6 @@ package main
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -10,7 +9,7 @@ import (
 
 func commandExplore(cfg *config, arg string) error {
 	if arg == "" {
-		return errors.New("No location provided!")
+		return fmt.Errorf("No location provided!")
 	}
 
 	cache := &cfg.cache
@@ -30,7 +29,7 @@ func commandExplore(cfg *config, arg string) error {
 		}
 	}
 
-	var areas = Response{}
+	var areas = Location{}
 	err := json.Unmarshal(dat, &areas)
 	if err != nil {
 		return err

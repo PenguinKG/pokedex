@@ -27,7 +27,7 @@ func commandMap(cfg *config, _ string) error {
 			}
 		}
 
-		var areas = Response{}
+		var areas = Location{}
 		err := json.Unmarshal(dat, &areas)
 		if err != nil {
 			return err

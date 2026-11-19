@@ -14,6 +14,7 @@ type config struct {
 	next     int
 	previous []int
 	cache    pokecache.Cache
+	pokedex  map[string]Pokemon
 }
 
 type cliCommand struct {
@@ -22,9 +23,19 @@ type cliCommand struct {
 	callback    func(*config, string) error
 }
 
-type Response struct {
+type Location struct {
 	Name       string           `json:"name"`
 	Encounters []map[string]any `json:"pokemon_encounters"`
+}
+
+type Pokemon struct {
+	ID     int              `json:"id"`
+	Name   string           `json:"name"`
+	Exp    int              `json:"base_experience"`
+	Height int              `json:"height"`
+	Weight int              `json:"weight"`
+	Stats  []map[string]any `json:"stats"`
+	Types  []map[string]any `json:"types"`
 }
 
 func cleanInput(text string) []string {
@@ -36,6 +47,7 @@ func cleanInput(text string) []string {
 func startRepl(cfg *config) error {
 	scanner := bufio.NewScanner(os.Stdin)
 	registry := cfg.registry
+
 	for {
 		fmt.Print("Pokedex > ")
 		scanner.Scan()
