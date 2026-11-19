@@ -29,6 +29,11 @@ func main() {
 				description: "Displays a help message",
 				callback:    commandHelp,
 			},
+			"inspect": {
+				name:        "inspect",
+				description: "Shows the stats of the given Pokemon",
+				callback:    commandInspect,
+			},
 			"map": {
 				name:        "map",
 				description: "Displays the next 20 locations",
