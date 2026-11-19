@@ -25,12 +25,18 @@ func cleanInput(text string) []string {
 	return strings.Split(lowercased, " ")
 }
 
-func startRepl(cfg *config) {
+func startRepl(cfg *config) error {
 	scanner := bufio.NewScanner(os.Stdin)
 	registry := cfg.registry
 	for {
 		fmt.Print("Pokedex > ")
 		scanner.Scan()
+
+		err := scanner.Err()
+		if err != nil {
+			return err
+		}
+
 		input := scanner.Text()
 		clean := cleanInput(input)
 		command, ok := registry[clean[0]]
