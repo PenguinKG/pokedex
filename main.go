@@ -44,6 +44,11 @@ func main() {
 				description: "Displays the previous 20 locations",
 				callback:    commandMapb,
 			},
+			"pokedex": {
+				name:        "pokedex",
+				description: "Displays your Pokedex",
+				callback:    commandPokedex,
+			},
 		},
 		next:     1,
 		previous: []int{},
